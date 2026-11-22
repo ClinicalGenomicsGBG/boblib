@@ -5,7 +5,7 @@ from typing import cast
 from thicks.criteria import equals, greater_than_or_equal, is_one_of
 from thicks.slims import Record, Slims
 
-from boblib.record import ProtocolRunRecord, ResultRecord, StatusRecord
+from boblib.record import ProtocolRunRecord, ResultRecord, StatusRecord, TestRecord
 
 
 class NoMatch(Exception): ...
@@ -272,7 +272,7 @@ def get_input_run_step(
 def get_test_by_pk(
     slims: Slims,
     test_pk: int,
-) -> Record:
+) -> TestRecord:
     """Retrieve a test record by its primary key.
 
     Args:
@@ -296,7 +296,7 @@ def get_test_by_pk(
 def get_test_by_name(
     slims: Slims,
     test_name: str,
-) -> Record:
+) -> TestRecord:
     """Retrieve a test record by its name.
 
     Args:

@@ -37,3 +37,7 @@ class StatusRecord(Record):
     stts_id: TypedColumn[STATUS]
     stts_name: TypedColumn[str]
     stts_pk: TypedColumn[int]
+
+class TestRecord(Record):
+    test_name: TypedColumn[str]
+    test_pk: TypedColumn[int]
