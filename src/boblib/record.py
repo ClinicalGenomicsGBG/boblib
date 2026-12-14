@@ -44,3 +44,7 @@ class StatusRecord(Record):
 class TestRecord(Record):
     test_name: TypedColumn[str]
     test_pk: TypedColumn[int]
+
+class ExperimentRunRecord(Record):
+    xprn_name: TypedColumn[str]
+    xprn_cancelled: TypedColumn[bool]
