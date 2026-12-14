@@ -18,6 +18,9 @@ class TypedColumn(Column, Generic[T]):
     value: T
     displayValue: str | None
 
+class ContentRecord(Record):
+    cntn_name: TypedColumn[str]
+    cntn_fk_contentType: TypedColumn[int]
 
 class ProtocolRunRecord(Record):
     xprn_name: TypedColumn[str]
