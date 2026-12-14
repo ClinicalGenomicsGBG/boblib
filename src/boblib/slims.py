@@ -4,6 +4,7 @@ from typing import cast
 
 from thicks.criteria import equals, greater_than_or_equal, is_one_of
 from thicks.slims import Record, Slims
+from thicks.util import local_query
 
 from boblib.record import ProtocolRunRecord, ResultRecord, StatusRecord, TestRecord
 
@@ -138,7 +139,8 @@ def get_protocol_templates_for_test(
         for xpst in slims.fetch(
             "ExperimentStep",
             is_one_of("xpst_pk", test_steps)  # nofmt
-            & equals("xpst_active", True),
+            & equals("xpst_active", True)
+            & equals("xpst_type", "RESULT_STEP"),
         )
     }
     if not template_pks:
@@ -174,14 +176,30 @@ def get_template_for_test_in_workflow(
     """
     test_templates = get_protocol_templates_for_test(slims, test_pk)
     workflow_queues = get_queues_for_workflow(slims, workflow_pk)
-    latest_templates = slims.fetch(
+    templates = slims.fetch(
         "ExperimentTemplate",
         is_one_of("xptm_pk", test_templates)
         & is_one_of("xptm_fk_from_queue", workflow_queues)
         & is_one_of("xptm_fk_to_queue", workflow_queues)
-        & equals("xptm_versionType", "VERSION")
-        & equals("xptm_active", True),
+        & equals("xptm_active", True)
     )
+
+    active_strain_templates = [
+        xptm.pk() for xptm in local_query(
+            templates,
+            "ExperimentTemplate",
+            equals("xptm_versionType", "STRAIN")
+            & equals("xptm_active", True)
+        )
+    ]
+
+    latest_templates = local_query(
+        templates,
+        "ExperimentTemplate",
+        equals("xptm_versionType", "VERSION")
+        & is_one_of("xptm_fk_strain", active_strain_templates)
+    )
+
     if len(latest_templates) == 0:
         raise NoMatch(
             f"No template found for test with pk={test_pk} "  # nofmt
