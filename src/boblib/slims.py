@@ -361,8 +361,6 @@ def get_results_by_protocol_run(slims: Slims, run_pk: int | tuple[int], test_nam
     if test_name is not None:
         criteria &= equals("test_name", test_name)
     results = slims.fetch("Result", criteria)
-    if not results:
-        raise NoMatch(f"No Results found for test '{test_name}' in protocol run(s) with pk(s) '{run_pk}'")
     return results
 
 @cache

@@ -200,4 +200,5 @@ def get_pipeline_protocol_runs(
         test_pk=test.pk(),
         max_age=max_age,
     )
-    return [PipelineProtocolRun(result, test=test_name) for result in results]
+    runs = [PipelineProtocolRun(result, test=test_name) for result in results]
+    return [run for run in runs if run.samples]
